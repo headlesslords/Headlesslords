@@ -1,0 +1,144 @@
+/* ============================================
+   BODY - Base de toda la página
+   ============================================ */
+body {
+    position: relative;       /* permite posicionar elementos hijos con absolute */
+    min-height: 100vh;        /* ocupa toda la altura de la pantalla */
+    margin: 0;                /* elimina margen por defecto del navegador */
+    color: rgb(238, 255, 0);  /* color amarillo para todo el texto */
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    text-align: center;
+    background-image: url("HL_bg.png");
+    background-size: cover;           /* la imagen cubre toda la pantalla */
+    background-position: center 18%;  /* posición de la imagen de fondo */
+    background-repeat: no-repeat;
+}
+
+/* ============================================
+   NAV - Menú arriba a la izquierda
+   ============================================ */
+nav {
+    position: absolute;  /* flota sobre el contenido */
+    top: 20px;
+    left: 30px;
+}
+
+nav a {
+    margin-right: 20px;
+    color: rgb(255, 247, 0);
+    text-decoration: none;  /* quita el subrayado */
+    font-size: 12px;
+}
+
+/* ============================================
+   PROMO-BLOCK - Contenedor imagen + video lado a lado
+   Usa flexbox para ponerlos en fila
+   ============================================ */
+.promo-block {
+    display: flex;            /* pone imagen y video en fila */
+    align-items: center;      /* los alinea verticalmente al centro */
+    gap: 20px;                /* espacio entre imagen y video */
+    position: absolute;       /* lo posicionamos libremente en la pantalla */
+    top: 50%;                 /* empieza en el centro vertical */
+    left: 50%;                /* empieza en el centro horizontal */
+    transform: translate(-50%, -50%);  /* corrección para centrar perfectamente */
+}
+
+/* ============================================
+   PROMO - Imagen de portada del single
+   Reducida a 150px para que no tape el fondo
+   ============================================ */
+.promo {
+    width: 150px;        /* tamaño reducido */
+    height: auto;        /* mantiene proporciones */
+    display: block;
+    position: static;    /* el padre promo-block lo posiciona, no esta imagen */
+    transform: none;
+    margin: 0 auto;
+}
+
+/* ============================================
+   PROMO-VIDEO - Iframe de YouTube
+   Proporcional al tamaño de la imagen promo
+   ============================================ */
+.promo-video {
+    width: 200px;       /* ancho del video */
+    height: 113px;      /* ratio 16:9 exacto para 200px de ancho */
+    border: none;       /* quita el borde por defecto del iframe */
+}
+
+/* ============================================
+   HERO-TABLE - Tabla que une logo e iconos
+   Posicionada en la parte baja de la pantalla
+   ============================================ */
+.hero-table {
+    position: absolute;
+    bottom: 15vh;             /* distancia desde el fondo de la pantalla */
+    left: 50%;
+    transform: translateX(-50%);  /* centra horizontalmente */
+    border-collapse: collapse;    /* elimina espacios entre celdas */
+    border-spacing: 0;
+}
+
+.hero-table td {
+    padding: 0;          /* sin padding para que logo e iconos estén pegados */
+    text-align: center;
+}
+
+.hero-table tr:nth-child(2) td {
+    padding-top: 6px;    /* 6px de separación entre logo e iconos */
+}
+
+/* ============================================
+   LOGO - Imagen principal de la banda
+   ============================================ */
+.logo {
+    width: 500px;        /* tamaño del logo */
+    height: auto;
+    display: block;
+    margin: 0 auto;      /* centra el logo */
+}
+
+/* ============================================
+   ICONS-ROW - Fila de iconos de redes sociales
+   ============================================ */
+.icons-row a {
+    display: inline-block;
+    margin: 0 6px;       /* espacio entre cada icono */
+}
+
+.icons-row a img {
+    width: 22px !important;
+    height: 22px !important;
+    object-fit: contain;
+    filter: invert(94%) sepia(100%) saturate(800%) hue-rotate(10deg) brightness(110%);
+    /* filter convierte los SVG negros al amarillo de la web */
+}
+
+/* ============================================
+   RESPONSIVE - Ajustes para pantallas pequeñas
+   ============================================ */
+@media (max-width: 600px) {
+    .promo-block {
+        flex-direction: column;          /* en móvil se apilan verticalmente */
+        transform: translate(-50%, -60%);
+    }
+
+    .promo {
+        width: 120px;    /* imagen más pequeña en móvil */
+    }
+
+    .promo-video {
+        width: 180px;
+        height: 101px;   /* mantiene ratio 16:9 */
+    }
+
+    .logo {
+        width: 200px;    /* logo más pequeño en móvil */
+    }
+
+    .icons-row a img {
+        width: 16px !important;
+        height: 16px !important;
+    }
+}
